@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow">
+<title>Darwish Inbox</title>
+<meta name="theme-color" content="#101626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Darwish Inbox">
+<link rel="manifest" href="inbox.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="inbox-icon-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--bg:#101626;--bg2:#161e33;--card:#1b2440;--line:#2a3558;--sand:#d8c29a;--gold:#c9a063;--txt:#ece6da;--mut:#9aa3bd;--ok:#3fbf7f;--bad:#e06a5a;
+--safeT:env(safe-area-inset-top);--safeB:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--txt);font:15px/1.45 Heebo,Inter,system-ui,sans-serif;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto;background:var(--bg)}
+header{padding:calc(var(--safeT) + 12px) 16px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141c31,#101626)}
+header img{width:36px;height:36px}
+header h1{font:600 19px/1.1 Cinzel,serif;letter-spacing:.06em;color:var(--sand);flex:1}
+header small{display:block;font:12px Inter,sans-serif;color:var(--mut);letter-spacing:0;margin-top:3px;direction:ltr;unicode-bidi:isolate;text-align:right}
+.ib{background:none;border:1px solid var(--line);border-radius:10px;min-width:40px;height:40px;padding:0 10px;color:var(--sand);cursor:pointer}
+.ib:active{transform:scale(.96)}
+main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.hide{display:none!important}
+/* login */
+.login{padding:48px 24px;text-align:center}
+.login img{width:110px;opacity:.95}
+.login h2{font:600 26px Cinzel,serif;color:var(--sand);margin:18px 0 6px}
+.login p{color:var(--mut);margin-bottom:22px}
+.login input{width:100%;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;direction:ltr}
+.gold{display:inline-block;margin-top:14px;background:linear-gradient(180deg,#d9b577,#b88d4e);color:#1a1408;border:0;border-radius:12px;padding:13px 28px;font-weight:700;cursor:pointer}
+.who2{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.who2 button{min-width:96px;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.who2 button.on{border-color:var(--gold);color:var(--sand);box-shadow:0 0 0 1px var(--gold) inset}
+.tools{display:flex;gap:8px;padding:8px 12px 0;background:var(--bg2);border-top:1px solid var(--line);flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip.on{border-color:var(--gold);color:var(--sand)}
+.tr{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed #3b4566;color:#cfd6ea;direction:rtl;text-align:right}
+.pv{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#221d14;border-top:1px solid #6b5631}
+.pvL{font-size:12px;color:var(--gold);white-space:nowrap}
+.pv textarea{flex:1;resize:none;min-height:38px;max-height:120px;background:var(--card);border:1px solid #6b5631;border-radius:10px;padding:8px 10px;direction:ltr;text-align:left}
+.pv button{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;flex:none}
+#pvSend{background:linear-gradient(180deg,#d9b577,#b88d4e);color:#1a1408;font-size:17px}
+#pvCancel{background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.ghost{background:none;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--txt);cursor:pointer}
+.msg{min-height:22px;margin-top:12px;color:var(--mut)}.msg.bad{color:var(--bad)}
+/* list */
+.search{padding:10px 16px;border-bottom:1px solid var(--line)}
+.search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chat{display:flex;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid #1c2440;cursor:pointer}
+.chat:active{background:var(--bg2)}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:#24304f;color:var(--sand);font:600 14px Inter,sans-serif;direction:ltr}
+.cm{flex:1;min-width:0}
+.cm b{display:flex;justify-content:space-between;gap:8px;font-weight:600;direction:ltr}
+.cm b span{font:12px Inter,sans-serif;color:var(--mut);font-weight:400}
+.cm p{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;unicode-bidi:plaintext;text-align:start}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 8px var(--gold)}
+.tag{font:11px Inter,sans-serif;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--sand);margin-inline-start:6px}
+.empty{padding:40px 20px;text-align:center;color:var(--mut)}
+/* thread */
+.bar{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bg2);font-size:13px;color:var(--mut);flex-wrap:wrap}
+.bar .sw{margin-inline-start:auto;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--txt)}
+.sw i{width:40px;height:22px;border-radius:12px;background:#34405f;position:relative;transition:.2s}
+.sw i:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on i{background:var(--gold)}.sw.on i:after{inset-inline-start:21px}
+.win.ok{color:var(--ok)}.win.bad{color:var(--bad)}
+.msgs{padding:14px 12px 18px;display:flex;flex-direction:column;gap:6px}
+.day{align-self:center;font:12px Inter,sans-serif;color:var(--mut);background:var(--bg2);border-radius:8px;padding:3px 10px;margin:8px 0}
+.b{max-width:82%;padding:8px 11px 6px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word;unicode-bidi:plaintext;text-align:start}
+.b small{display:block;font:11px Inter,sans-serif;color:var(--mut);margin-top:3px;text-align:end;direction:ltr}
+.b.user{align-self:flex-start;background:var(--card);border-start-start-radius:4px}
+html[dir=rtl] .b.user{align-self:flex-end}
+.b.bot,.b.tal{align-self:flex-end;border-end-end-radius:4px}
+html[dir=rtl] .b.bot,html[dir=rtl] .b.tal{align-self:flex-start}
+.b.bot{background:transparent;border:1px solid #3b4566}
+.b.tal{background:linear-gradient(180deg,#3a3020,#2c2518);border:1px solid #6b5631}
+.who{font:600 11px Inter,sans-serif;color:var(--gold);display:block;margin-bottom:2px;direction:ltr;text-align:start}
+.b.bot .who{color:var(--mut)}
+.send{display:flex;gap:8px;padding:10px 12px calc(var(--safeB) + 10px);border-top:1px solid var(--line);background:var(--bg2);align-items:flex-end}
+.send textarea{flex:1;resize:none;max-height:140px;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;unicode-bidi:plaintext}
+.send button{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(180deg,#d9b577,#b88d4e);color:#1a1408;font-size:20px;cursor:pointer;flex:none}
+.send button:disabled{opacity:.5}
+.note{padding:8px 16px;font-size:13px;background:#2b1c1a;color:#f1b2a8;border-bottom:1px solid #4a2a26}
+a.chip{color:var(--txt)}
+textarea{scrollbar-width:none}textarea::-webkit-scrollbar{display:none}
+.toast{position:fixed;left:50%;top:calc(var(--safeT) + 76px);transform:translateX(-50%);background:#000c;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;z-index:9;max-width:90%;text-align:center}
+@media (min-width:761px){.app{border-inline:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="ib hide" id="back" type="button" aria-label="חזרה">→</button>
+    <img src="logo.svg" alt="">
+    <h1 id="title">DARWISH INBOX<small id="sub">WhatsApp · +1 (260) 346-7218</small></h1>
+    <button class="ib hide" id="refresh" type="button" aria-label="רענון">⟳</button>
+  </header>
+
+  <main id="loginV" class="login">
+    <img src="logo.svg" alt="Darwish Guitar">
+    <h2>Darwish Inbox</h2>
+    <p>מי נכנס?</p>
+    <div class="who2" id="who2"><button type="button" data-n="Tal">מנהל</button><button type="button" data-n="Eran">האמן</button></div>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="Password">
+    <br><button class="gold" id="go" type="button">כניסה</button>
+    <div class="msg" id="lmsg"></div>
+  </main>
+
+  <main id="listV" class="hide">
+    <div class="search"><input id="q" type="search" placeholder="חיפוש מספר או טקסט…"></div>
+    <div id="list"></div>
+    <p style="text-align:center;padding:22px"><button type="button" class="ghost" id="out" style="padding:8px 18px;font-size:13px">יציאה / החלפת משתמש</button></p>
+  </main>
+
+  <main id="threadV" class="hide" style="display:flex;flex-direction:column">
+    <div class="bar">
+      <span class="win" id="win"></span>
+      <a class="chip" id="waMe" target="_blank" rel="noopener" style="text-decoration:none">💬 וואטסאפ מהנייד</a>
+      <a class="chip" id="telMe" style="text-decoration:none">📞 חייג</a>
+      <label class="sw" id="pause"><span>הבוט מושתק</span><i></i></label>
+    </div>
+    <div class="note hide" id="note"></div>
+    <div class="hide" id="tplBox" style="padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)"></div>
+    <div class="msgs" id="msgs"></div>
+  </main>
+  <div class="tools hide" id="tools">
+    <button type="button" class="chip" id="trIn">🌐 תרגם לעברית</button>
+    <button type="button" class="chip" id="trOut">✍️ כותב בעברית → נשלח באנגלית</button>
+  </div>
+  <div class="pv hide" id="pv">
+    <span class="pvL">🌐 יישלח:</span>
+    <textarea id="pvTxt" dir="ltr" rows="1" enterkeyhint="send"></textarea>
+    <button type="button" id="pvSend" aria-label="שלח">➤</button>
+    <button type="button" id="pvCancel" aria-label="ביטול">✕</button>
+  </div>
+  <form class="send hide" id="sendF">
+    <textarea id="txt" rows="1" enterkeyhint="send"placeholder="כתוב הודעה… (נשלח מ-+1 Darwish Guitar)"></textarea>
+    <button id="sendB" type="submit" aria-label="שלח">➤</button>
+  </form>
+</div>
+<div class="toast hide" id="toast"></div>
+
+<script>
+(function(){
+var API_URL = 'https://script.google.com/macros/s/AKfycbw1omw5kN9Y2A4IdxwLWLgEKuDp9bPSyLpF9kQJJNGKB_Jaitbbg8CHPz_HB-t7Qp14/exec';
+function $(id){ return document.getElementById(id); }
+function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+var TOKEN = ls('dgInboxToken') || '', NAME = ls('dgInboxName') || '', CHATS = [], CUR = null, timer = null, busy = false;
+var HEB = {Tal:'מנהל', Eran:'האמן'};
+var TR_IN = ls('dgTrIn') === '1', TR_OUT = ls('dgTrOut') === '1', TR = {};
+try { TR = JSON.parse(ls('dgTrCache') || '{}'); } catch (e) {}
+function agentName(role){ role = String(role || ''); return role === 'tal' ? 'Tal' : role === 'eran' ? 'Eran' : (role && role !== 'user' && role !== 'bot' ? role : ''); }
+var SEEN = {}; try { SEEN = JSON.parse(ls('dgInboxSeen') || '{}'); } catch (e) {}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function api(d){
+  d.token = TOKEN;
+  return fetch(API_URL, {method:'POST', redirect:'follow', body: JSON.stringify(d)}).then(function(r){ return r.json(); })
+    .then(function(r){ if (r && r.relogin) { logout(); throw new Error('login'); } return r; });
+}
+function toast(t, ms){ var el = $('toast'); el.textContent = t; el.classList.remove('hide'); clearTimeout(el._t); el._t = setTimeout(function(){ el.classList.add('hide'); }, ms || 2600); }
+function num(p){ return String(p || '').replace('whatsapp:', ''); }
+function pretty(p){ var n = num(p), m = n.match(/^\+1(\d{3})(\d{3})(\d{4})$/); if (m) return '+1 (' + m[1] + ') ' + m[2] + '-' + m[3]; m = n.match(/^\+972(\d{2})(\d{3})(\d{4})$/); if (m) return '+972 ' + m[1] + '-' + m[2] + '-' + m[3]; return n; }
+function ini(p){ var n = num(p); return n.slice(0, 4); }
+function when(iso){ if (!iso) return ''; var d = new Date(iso), now = new Date(); if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'}); var y = new Date(now - 864e5); if (d.toDateString() === y.toDateString()) return 'אתמול'; return d.toLocaleDateString('he-IL', {day:'numeric', month:'numeric'}); }
+function show(v){ ['loginV','listV','threadV'].forEach(function(id){ $(id).classList.toggle('hide', id !== v); }); $('sendF').classList.toggle('hide', v !== 'threadV'); $('tools').classList.toggle('hide', v !== 'threadV'); $('pv').classList.add('hide'); $('back').classList.toggle('hide', v !== 'threadV'); $('refresh').classList.toggle('hide', v === 'loginV'); }
+function unread(c){ return c.lastUser && c.lastRole === 'user' && (!SEEN[c.phone] || SEEN[c.phone] < c.lastUser); }
+function badge(){ var n = CHATS.filter(unread).length; document.title = (n ? '(' + n + ') ' : '') + 'Darwish Inbox'; try { if (navigator.setAppBadge) n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } catch (e) {} }
+
+/* login */
+var PICK = NAME;
+function paintWho(){ [].forEach.call($('who2').querySelectorAll('button'), function(b){ b.classList.toggle('on', b.getAttribute('data-n') === PICK); }); }
+[].forEach.call($('who2').querySelectorAll('button'), function(b){ b.onclick = function(){ PICK = b.getAttribute('data-n'); paintWho(); $('pass').focus(); }; });
+paintWho();
+$('go').onclick = function(){
+  var p = $('pass').value.trim(); if (!p) return;
+  if (!PICK) { $('lmsg').className = 'msg bad'; $('lmsg').textContent = 'בחר מי נכנס: מנהל או האמן'; return; }
+  this.disabled = true; $('lmsg').className = 'msg'; $('lmsg').textContent = 'בודק…';
+  var b = this;
+  fetch(API_URL, {method:'POST', redirect:'follow', body: JSON.stringify({api:'inboxLogin', name: PICK, pass: p})}).then(function(r){ return r.json(); }).then(function(r){
+    b.disabled = false;
+    if (r && r.ok) { TOKEN = r.token; NAME = r.name; ls('dgInboxToken', TOKEN); ls('dgInboxName', NAME); $('pass').value = ''; $('lmsg').textContent = ''; openList();
+      var st = ls('dgInboxStart'); if (st) { ls('dgInboxStart', null); if (/^whatsapp:\+\d{6,16}$/.test(st)) openThread(st); } }
+    else { $('lmsg').className = 'msg bad'; $('lmsg').textContent = (r && r.err) || 'סיסמה שגויה'; }
+  }).catch(function(){ b.disabled = false; $('lmsg').className = 'msg bad'; $('lmsg').textContent = 'שגיאת חיבור'; });
+};
+$('pass').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('go').click(); });
+$('out').onclick = function(){ if (!confirm('לצאת מהאפליקציה במכשיר הזה?')) return; api({api:'inboxLogout'}).catch(function(){}); setTimeout(logout, 300); };
+function logout(){ TOKEN = ''; ls('dgInboxToken', null); clearInterval(timer); show('loginV'); }
+
+/* list */
+function paintList(){
+  var q = $('q').value.trim().toLowerCase();
+  var rows = CHATS.filter(function(c){ return !q || num(c.phone).indexOf(q) >= 0 || String(c.lastText).toLowerCase().indexOf(q) >= 0; });
+  $('list').innerHTML = rows.length ? rows.map(function(c){
+    var an = agentName(c.lastRole), who = c.lastRole === 'user' ? '' : (an ? (HEB[an] || an) + ': ' : '🤖 ');
+    return '<div class="chat" data-p="' + esc(c.phone) + '"><div class="av">' + esc(ini(c.phone)) + '</div><div class="cm"><b>' + esc(pretty(c.phone)) +
+      (c.paused ? '<em class="tag">' + esc(c.takenBy ? 'בטיפול ' + (HEB[c.takenBy] || c.takenBy) : 'ידני') + '</em>' : '') + '<span>' + esc(when(c.last)) + '</span></b><p>' + esc(who) + '<bdi>' + esc(c.lastText) + '</bdi></p></div>' + (unread(c) ? '<i class="dot"></i>' : '') + '</div>';
+  }).join('') : '<div class="empty">' + (CHATS.length ? 'אין תוצאות' : 'עוד אין שיחות') + '</div>';
+  [].forEach.call($('list').querySelectorAll('.chat'), function(el){ el.onclick = function(){ openThread(el.getAttribute('data-p')); }; });
+  badge();
+}
+function loadList(quiet){
+  if (!quiet) $('list').innerHTML = '<div class="empty">טוען…</div>';
+  return api({api:'inboxList'}).then(function(r){
+    if (!(r && r.ok)) { if (!quiet) $('list').innerHTML = '<div class="empty">' + esc((r && r.err) || 'שגיאה') + '</div>'; return; }
+    var before = {}; CHATS.forEach(function(c){ before[c.phone] = c.lastUser; });
+    var fresh = r.chats.filter(function(c){ return quiet && c.lastUser && before[c.phone] !== c.lastUser && (!CUR || CUR !== c.phone); });
+    CHATS = r.chats; paintList();
+    if (fresh.length) { toast('💬 הודעה חדשה מ-' + pretty(fresh[0].phone)); notify(fresh[0]); }
+  }).catch(function(){ if (!quiet) $('list').innerHTML = '<div class="empty">שגיאת חיבור</div>'; });
+}
+function notify(c){ try { if (document.hidden && window.Notification && Notification.permission === 'granted') new Notification('Darwish Inbox', {body: pretty(c.phone) + ': ' + c.lastText, icon: 'inbox-icon-192.png'}); } catch (e) {} }
+function openList(){ CUR = null; show('listV'); $('sub').textContent = 'WhatsApp · +1 (260) 346-7218' + (NAME ? ' · ' + NAME : ''); history.replaceState(null, '', '#'); loadList(); poll();
+  try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} }
+$('q').addEventListener('input', paintList);
+
+/* thread */
+var LAST_MSGS = [], LAST_SID = '';
+function paintThread(r){
+  var box = $('msgs'), atBottom = (box.parentNode.scrollHeight - box.parentNode.scrollTop - box.parentNode.clientHeight) < 80;
+  var html = '', lastDay = '';
+  r.msgs.forEach(function(m){
+    var d = m.ts ? new Date(m.ts).toLocaleDateString('he-IL', {weekday:'short', day:'numeric', month:'numeric'}) : '';
+    if (d && d !== lastDay) { html += '<div class="day">' + esc(d) + '</div>'; lastDay = d; }
+    var an = agentName(m.role), who = m.role === 'user' ? '' : (an || 'Bot');
+    var tr = (TR_IN && TR[m.text] && TR[m.text] !== m.text) ? '<span class="tr">' + esc(TR[m.text]) + '</span>' : '';
+    html += '<div class="b ' + (m.role === 'user' ? 'user' : (an ? 'tal' : 'bot')) + '">' + (who ? '<span class="who">' + esc(who) + '</span>' : '') + esc(m.text) + tr +
+      '<small>' + esc(m.ts ? new Date(m.ts).toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'}) : '') + '</small></div>';
+  });
+  box.innerHTML = html || '<div class="empty">אין הודעות</div>';
+  $('pause').classList.toggle('on', !!r.paused);
+  $('pause').querySelector('span').textContent = r.paused ? (r.takenBy ? 'בטיפול ' + (HEB[r.takenBy] || r.takenBy) + ' · הבוט שקט' : 'הבוט שקט') : 'הבוט עונה';
+  if (TR_IN) translateIn(r.msgs);
+  var lu = ''; r.msgs.forEach(function(m){ if (m.role === 'user') lu = m.ts; });
+  var left = lu ? 24 - (Date.now() - new Date(lu)) / 36e5 : -1, w = $('win');
+  if (left > 0) { w.className = 'win ok'; w.textContent = '✅ אפשר לכתוב חופשי עוד ' + (left >= 1 ? Math.floor(left) + ' שע׳' : Math.max(1, Math.round(left * 60)) + ' דק׳'); }
+  else { w.className = 'win bad'; w.textContent = '⏳ עברו 24 שעות — וואטסאפ לא יעביר הודעה חופשית'; }
+  tplOffer(left <= 0);
+  if (lu) { SEEN[CUR] = lu; ls('dgInboxSeen', JSON.stringify(SEEN)); }
+  if (atBottom || !LAST_MSGS.length || r.msgs.length !== LAST_MSGS.length) box.parentNode.scrollTop = box.parentNode.scrollHeight;
+  LAST_MSGS = r.msgs;
+}
+/* WhatsApp template for chats older than 24h */
+var TPL = null;
+function tplOffer(closed){
+  var box = $('tplBox');
+  if (!closed) { box.classList.add('hide'); return; }
+  box.classList.remove('hide');
+  if (!TPL) { box.innerHTML = 'בודק תבנית…'; api({api:'inboxTpl'}).then(function(r){ TPL = r || {status:'unknown'}; tplOffer(true); }).catch(function(){}); return; }
+  if (TPL.status === 'approved') box.innerHTML = '<button type="button" class="gold" id="tplSend" style="margin:0;padding:9px 16px">📨 שלח תבנית מעקב</button> <span style="font-size:12px;color:var(--mut)">אם הלקוח יענה — נפתחים שוב 24 שעות</span>';
+  else if (TPL.status === 'none') box.textContent = 'אין עדיין תבנית מאושרת.';
+  else box.textContent = '⏳ תבנית המעקב ממתינה לאישור של Meta (' + TPL.status + ')' + (TPL.reason ? ' — ' + TPL.reason : '');
+  var b = $('tplSend'); if (b) b.onclick = function(){
+    if (!confirm('לשלוח ללקוח את תבנית המעקב?\n\n' + (TPL.body || ''))) return;
+    b.disabled = true; var p = CUR;
+    api({api:'inboxSendTpl', phone: p}).then(function(r){ b.disabled = false; if (r && r.ok) { toast('📨 התבנית נשלחה'); loadThread(); setTimeout(function(){ checkStatus(r.sid, p); }, 6000); } else toast('❌ ' + ((r && r.err) || 'לא נשלח'), 5000); })
+      .catch(function(){ b.disabled = false; toast('❌ שגיאת חיבור', 4000); });
+  };
+}
+function loadThread(quiet){
+  var p = CUR; if (!p) return Promise.resolve();
+  return api({api:'inboxThread', phone: p}).then(function(r){ if (CUR === p && r && r.ok) paintThread(r); }).catch(function(){ if (!quiet) toast('שגיאת חיבור'); });
+}
+function openThread(p){
+  CUR = p; LAST_MSGS = []; $('note').classList.add('hide'); $('msgs').innerHTML = '<div class="empty">טוען…</div>';
+  var digits = num(p).replace(/\D/g, '');
+  $('waMe').href = 'https://wa.me/' + digits; $('telMe').href = 'tel:+' + digits;
+  $('sub').textContent = pretty(p); show('threadV'); history.pushState({t:1}, '', '#chat');
+  loadThread(); poll();
+}
+$('back').onclick = function(){ history.back(); };
+window.addEventListener('popstate', function(){ if (CUR) openList(); });
+$('refresh').onclick = function(){ CUR ? loadThread() : loadList(); };
+$('pause').onclick = function(e){
+  e.preventDefault(); var on = !this.classList.contains('on'), el = this; el.classList.toggle('on', on);
+  api({api:'inboxPause', phone: CUR, on: on}).then(function(r){ if (r && r.ok) toast(on ? '🤫 הבוט מושתק בשיחה הזו ל-24 שעות' : '🤖 הבוט חזר לענות בשיחה הזו'); else { el.classList.toggle('on', !on); toast((r && r.err) || 'שגיאה'); } })
+    .catch(function(){ el.classList.toggle('on', !on); toast('שגיאת חיבור'); });
+};
+/* translation: customer/bot messages → Hebrew (cached on this device), Hebrew reply → English with preview */
+var trBusy = false;
+function translateIn(msgs){
+  if (trBusy) return;
+  var need = []; msgs.forEach(function(m){ var t = String(m.text || ''); if (t && !TR[t] && !/[֐-׿]/.test(t) && need.indexOf(t) < 0) need.push(t); });
+  need = need.slice(-40); if (!need.length) return;
+  trBusy = true; var p = CUR;
+  api({api:'inboxTranslate', texts: need, to: 'Hebrew'}).then(function(r){
+    trBusy = false;
+    if (!(r && r.ok)) { toast('התרגום לא הצליח' + (r && r.err ? ' (' + r.err + ')' : '')); return; }
+    need.forEach(function(t, i){ TR[t] = r.out[i]; });
+    var keys = Object.keys(TR); if (keys.length > 800) keys.slice(0, keys.length - 800).forEach(function(k){ delete TR[k]; });
+    ls('dgTrCache', JSON.stringify(TR));
+    if (CUR === p) loadThread(true);
+  }).catch(function(){ trBusy = false; });
+}
+function paintTools(){ $('trIn').classList.toggle('on', TR_IN); $('trOut').classList.toggle('on', TR_OUT); $('txt').placeholder = TR_OUT ? 'כתוב בעברית — יתורגם לאנגלית לפני השליחה' : 'כתוב הודעה… (נשלח מ-+1 Darwish Guitar)'; }
+$('trIn').onclick = function(){ TR_IN = !TR_IN; ls('dgTrIn', TR_IN ? '1' : '0'); paintTools(); loadThread(true); };
+$('trOut').onclick = function(){ TR_OUT = !TR_OUT; ls('dgTrOut', TR_OUT ? '1' : '0'); paintTools(); };
+paintTools();
+var PV_PHONE = '';
+$('pvCancel').onclick = function(){ $('pv').classList.add('hide'); ta.focus(); };
+$('pvSend').onclick = function(){ var t = $('pvTxt').value.trim(); if (!t) return; $('pv').classList.add('hide'); doSend(PV_PHONE, t); };
+
+var ta = $('txt');
+ta.addEventListener('input', function(){ ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; try { ls('dgDraft:' + CUR, ta.value); } catch (e) {} });
+$('sendF').onsubmit = function(e){
+  e.preventDefault(); if (busy) return;
+  var text = ta.value.trim(); if (!text || !CUR) return;
+  if (TR_OUT && /[֐-׿]/.test(text)) {
+    busy = true; $('sendB').disabled = true; var p0 = CUR; toast('מתרגם…');
+    api({api:'inboxTranslate', texts: [text], to: 'English'}).then(function(r){
+      busy = false; $('sendB').disabled = false;
+      if (!(r && r.ok)) { toast('❌ התרגום לא הצליח — ההודעה לא נשלחה', 4000); return; }
+      PV_PHONE = p0; $('pvTxt').value = r.out[0]; $('pv').classList.remove('hide');
+      var pt = $('pvTxt'); pt.style.height = 'auto'; pt.style.height = Math.min(120, pt.scrollHeight) + 'px'; pt.focus();
+    }).catch(function(){ busy = false; $('sendB').disabled = false; toast('❌ שגיאת חיבור', 4000); });
+    return;
+  }
+  doSend(CUR, text);
+};
+function doSend(p, text){
+  busy = true; $('sendB').disabled = true;
+  api({api:'inboxSend', phone: p, text: text}).then(function(r){
+    busy = false; $('sendB').disabled = false;
+    if (r && r.ok) { ta.value = ''; ta.style.height = ''; ls('dgDraft:' + p, null); LAST_SID = r.sid; loadThread(); setTimeout(function(){ checkStatus(r.sid, p); }, 6000); }
+    else toast('❌ ' + ((r && r.err) || 'לא נשלח'), 5000);
+  }).catch(function(){ busy = false; $('sendB').disabled = false; toast('❌ שגיאת חיבור — ההודעה לא נשלחה. הטקסט נשמר.', 5000); });
+};
+/* Enter = send, Shift+Enter = new line */
+/* with a translation waiting: 2nd Enter sends it, Esc cancels */
+function pvOpen(){ return !$('pv').classList.contains('hide'); }
+ta.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && pvOpen()) { $('pvCancel').click(); return; }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (pvOpen()) $('pvSend').click(); else $('sendF').requestSubmit(); }
+});
+$('pvTxt').addEventListener('keydown', function(e){
+  if (e.key === 'Escape') { $('pvCancel').click(); return; }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('pvSend').click(); }
+});
+function checkStatus(sid, p){
+  if (!sid) return;
+  api({api:'inboxStatus', sid: sid}).then(function(r){
+    if (!(r && r.ok) || CUR !== p) return;
+    if (r.status === 'failed' || r.status === 'undelivered') {
+      var n = $('note'); n.classList.remove('hide');
+      n.textContent = r.errCode == 63016 ? '⚠️ ההודעה לא נמסרה: עברו 24 שעות מההודעה האחרונה של הלקוח. צריך תבנית מאושרת של וואטסאפ (או לחכות שהלקוח יכתוב).' : '⚠️ ההודעה לא נמסרה (' + (r.errCode || r.status) + ')';
+    }
+  }).catch(function(){});
+}
+/* restore unsent draft per chat */
+var _open = openThread; openThread = function(p){ _open(p); ta.value = ls('dgDraft:' + p) || ''; ta.style.height = ''; };
+
+function poll(){ clearInterval(timer); timer = setInterval(function(){ if (document.hidden) return; if (CUR) loadThread(true); loadList(true); }, 15000); }
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && TOKEN) { CUR ? loadThread(true) : null; loadList(true); } });
+
+/* link from notification email: inbox#p=whatsapp:+972... opens that chat */
+var START = (location.hash.match(/^#p=(.+)$/) || [])[1];
+if (START) { try { START = decodeURIComponent(START); } catch (e) { START = ''; } }
+if (TOKEN) { openList(); if (/^whatsapp:\+\d{6,16}$/.test(START || '')) openThread(START); }
+else { show('loginV'); if (START) ls('dgInboxStart', START); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('inbox-sw.js').catch(function(){});
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70a01286804d262',t:'MTc5ODM5MjExNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70a01286804d262',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

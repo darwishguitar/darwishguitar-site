@@ -1,0 +1,39 @@
+/* Shared style for the translated legal pages (legal-xx.html) – same look as legal.html */
+:root{--bg0:#0b0a08;--bg1:#131110;--line:rgba(217,176,106,.14);--line2:rgba(217,176,106,.30);
+  --t1:#f3ead8;--t2:#c9bfae;--t3:#a39886;--gold:#c9a063;--goldHi:#ecca8f;
+  --title:'Cinzel',Georgia,serif;--display:'Cormorant Garamond',Georgia,serif;--sans:'Inter',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{margin:0;background:var(--bg0);color:var(--t1);font-family:var(--sans);line-height:1.7;font-size:16px}
+html[lang=he] body,html[lang=ar] body{font-family:Arial,var(--sans)}
+html[lang=ja] body,html[lang=ko] body,html[lang=zh] body{font-family:system-ui,"Noto Sans CJK JP","Noto Sans KR","Noto Sans SC","Microsoft YaHei","Malgun Gothic","Yu Gothic",sans-serif;line-height:1.85}
+a{color:var(--goldHi)}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:6px;z-index:10}
+.skip:focus{left:12px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 18px;border-bottom:1px solid var(--line)}
+.home{color:var(--goldHi);text-decoration:none;font-family:var(--title);letter-spacing:.2em;font-size:13px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(30px,6vw,44px);margin:18px 0 6px;line-height:1.2}
+html[lang=he] h1,html[lang=ar] h1,html[lang=ja] h1,html[lang=ko] h1,html[lang=zh] h1,html[lang=ru] h1,html[lang=el] h1{font-family:inherit;font-weight:700}
+.upd{color:var(--t3);font-size:14px;margin:0}
+.langs{font-size:13px;color:var(--t3);margin:12px 0 0;line-height:2}
+.langs a{color:var(--t2);text-decoration:none}.langs b{color:var(--goldHi)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(11,10,8,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;max-width:860px;padding:12px 20px;display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+nav.toc a{color:var(--t2);text-decoration:none;font-size:13px;letter-spacing:.06em}
+nav.toc a:hover{color:var(--goldHi)}
+section{padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:56px}
+h2{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 14px;color:var(--goldHi)}
+html[lang=he] h2,html[lang=ar] h2,html[lang=ja] h2,html[lang=ko] h2,html[lang=zh] h2,html[lang=ru] h2,html[lang=el] h2{font-family:inherit;font-weight:700;font-size:26px}
+h3{font-size:17px;margin:26px 0 8px;color:var(--t1)}
+p,li{color:var(--t2)}
+ul{padding-inline-start:22px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.tbl th,.tbl td{border:1px solid var(--line2);padding:8px 10px;text-align:start;vertical-align:top;color:var(--t2)}
+.tbl th{color:var(--t1);background:var(--bg1)}
+.scroll{overflow-x:auto}
+.box{background:var(--bg1);border:1px solid var(--line2);border-radius:12px;padding:16px 18px;margin:14px 0}
+.btn{display:inline-block;margin-top:6px;padding:10px 18px;border-radius:10px;border:1px solid var(--gold);color:var(--goldHi);background:transparent;font:600 14px var(--sans);cursor:pointer;text-decoration:none}
+footer{padding:30px 0 60px;color:var(--t3);font-size:14px;text-align:center}

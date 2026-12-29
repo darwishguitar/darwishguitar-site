@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Darwish Guitar">
+  <defs>
+    <path id="arcTop" d="M 66 200 A 134 134 0 0 1 334 200"/>
+    <path id="arcBot" d="M 58 200 A 142 142 0 0 0 342 200"/>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#f6f0e2"/>
+      <stop offset="1" stop-color="#e6dcc6"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="196" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="186" fill="none" stroke="#2a2724" stroke-width="5"/>
+  <circle cx="200" cy="200" r="176" fill="none" stroke="#2a2724" stroke-width="1.5"/>
+  <circle cx="200" cy="200" r="108" fill="none" stroke="#2a2724" stroke-width="2"/>
+  <g stroke="#2a2724" stroke-width="1" opacity=".35">
+    <line x1="200" y1="96" x2="200" y2="304"/><line x1="96" y1="200" x2="304" y2="200"/>
+    <line x1="126" y1="126" x2="274" y2="274"/><line x1="274" y1="126" x2="126" y2="274"/>
+  </g>
+  <text font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="34" letter-spacing="6" fill="#2a2724">
+    <textPath href="#arcTop" startOffset="50%" text-anchor="middle">DARWISH GUITAR</textPath>
+  </text>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="5" fill="#2a2724">
+    <textPath href="#arcBot" startOffset="50%" text-anchor="middle">✦ ETHNIC INSTRUMENTAL ✦</textPath>
+  </text>
+  <!-- guitar -->
+  <g transform="translate(200,206) scale(.8) translate(-200,-196)">
+  <g fill="#2a2724">
+    <rect x="193" y="70" width="14" height="22" rx="3"/>
+    <circle cx="189" cy="75" r="3"/><circle cx="189" cy="85" r="3"/><circle cx="211" cy="75" r="3"/><circle cx="211" cy="85" r="3"/>
+    <rect x="195" y="92" width="10" height="110"/>
+    <path d="M200 196 C 170 196 160 214 166 232 C 170 244 152 252 152 276 C 152 306 176 322 200 322 C 224 322 248 306 248 276 C 248 252 230 244 234 232 C 240 214 230 196 200 196 Z"/>
+  </g>
+  <circle cx="200" cy="250" r="15" fill="#f1e9d8"/>
+  <circle cx="200" cy="250" r="19" fill="none" stroke="#f1e9d8" stroke-width="2"/>
+  <rect x="184" y="292" width="32" height="6" rx="2" fill="#f1e9d8"/>
+  <g stroke="#f1e9d8" stroke-width="1"><line x1="198" y1="96" x2="198" y2="294"/><line x1="202" y1="96" x2="202" y2="294"/></g>
+  </g>
+</svg>

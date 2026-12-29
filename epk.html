@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script src="/renovation.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darwish Guitar — Press Kit (EPK)</title>
+<meta name="description" content="Darwish Guitar electronic press kit: biography, line-ups, live video, music, photos, technical rider and booking contact.">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--bg0:#0b0a08;--bg1:#131110;--bg2:#1c1916;--line:rgba(217,176,106,.14);--line2:rgba(217,176,106,.30);
+  --t1:#f3ead8;--t2:#bcb09b;--t3:#8a7f70;--gold:#c9a063;--goldHi:#ecca8f;--ink:#1a1206;
+  --title:'Cinzel',Georgia,serif;--display:'Cormorant Garamond',Georgia,serif;--sans:'Inter',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg0);color:var(--t1);font-family:var(--sans);line-height:1.6}
+a{color:var(--goldHi)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;text-align:center;
+  background:linear-gradient(180deg,rgba(11,10,8,.15) 0%,rgba(11,10,8,.35) 55%,var(--bg0) 100%),url('/epk-hero.jpg') center 35%/cover no-repeat;border-bottom:1px solid var(--line)}
+header.hero .wrap{width:100%;padding-bottom:56px}
+.homeLink{position:absolute;top:18px;left:20px;z-index:2;color:var(--goldHi);text-decoration:none;font-family:var(--title);font-size:13px;letter-spacing:.2em;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.star{color:var(--gold);letter-spacing:.6em;font-size:12px;margin:0 0 14px}
+.word{font-family:var(--title);font-size:clamp(36px,7vw,72px);letter-spacing:.14em;color:var(--goldHi);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.desc{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--t1);margin:10px 0 0}
+.tag{display:inline-block;margin-top:20px;border:1px solid var(--line2);background:rgba(11,10,8,.55);border-radius:30px;padding:7px 16px;font-size:12px;letter-spacing:.14em;color:var(--t2)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(11,10,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding-top:12px;padding-bottom:12px}
+nav.toc a{color:var(--t2);text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+nav.toc a:hover{color:var(--goldHi)}
+section{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:50px}
+h2{font-family:var(--display);font-weight:600;font-size:34px;margin:0 0 16px;color:var(--t1)}
+h2 small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:600}
+.lead{font-family:var(--display);font-size:24px;color:var(--t1);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--bg1);border:1px solid var(--line2);border-radius:12px;padding:16px}
+.card b{display:block;font-family:var(--title);letter-spacing:.06em;color:var(--goldHi);margin-bottom:4px}
+.card span{color:var(--t2);font-size:14px}
+.facts{display:grid;grid-template-columns:170px 1fr;gap:10px 18px;font-size:15px;margin:0}
+.facts dt{color:var(--t3);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}.facts dd{margin:0}
+.sheet{background:var(--bg1);border:1px solid var(--line2);border-radius:14px;padding:22px}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;border:1px solid var(--line2)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:10px;text-decoration:none;color:var(--t1);font-weight:600;font-size:14px}
+.links a:hover{border-color:var(--gold);color:var(--goldHi)}
+.stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.stills a{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line2)}
+.stills img{display:block;width:100%;height:130px;object-fit:cover;filter:saturate(.9)}
+.stills span{position:absolute;left:10px;bottom:8px;font-size:12px;letter-spacing:.12em;color:var(--t1);text-shadow:0 1px 6px #000}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.photos figure{margin:0;background:var(--bg1);border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.photos img{display:block;width:100%;height:240px;object-fit:cover}
+.photos figcaption{padding:10px 12px;font-size:13px;color:var(--t2)}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.disc div{background:var(--bg1);border:1px solid var(--line2);border-radius:10px;padding:12px 14px}
+.disc b{display:block;font-family:var(--display);font-size:20px;font-weight:600}
+.disc span{font-size:12px;color:var(--t3);letter-spacing:.08em}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--goldHi),var(--gold));color:var(--ink);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;text-decoration:none;padding:13px 24px;border-radius:8px}
+footer{padding:30px 0 50px;text-align:center;color:var(--t3);font-size:12px}
+@media (max-width:560px){.facts{grid-template-columns:1fr;gap:2px}.facts dt{margin-top:10px}header.hero{min-height:64vh}}
+</style>
+<script src="/consent.js"></script>
+</head>
+<body>
+<header class="hero">
+  <a class="homeLink" href="/">← DARWISH GUITAR</a>
+  <div class="wrap">
+    <p class="star">✦ ✦ ✦</p>
+    <p class="word">DARWISH GUITAR</p>
+    <p class="desc">Mediterranean Instrumental Ensemble</p>
+    <span class="tag">PRESS KIT · 2027 SEASON</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Press kit sections">
+  <div class="wrap">
+    <a href="#facts">Fact sheet</a><a href="#bio">Biography</a><a href="#lineups">Line-ups</a><a href="#live">Live</a>
+    <a href="#listen">Music</a><a href="#photos">Photos</a>
+    <a href="#tech">Technical</a><a href="#booking">Booking</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="facts">
+    <h2><small>At a glance</small>Fact sheet</h2>
+    <div class="sheet">
+      <dl class="facts">
+        <dt>Artist</dt><dd>Darwish Guitar</dd>
+        <dt>Genre</dt><dd>Mediterranean · Levantine · World · Instrumental</dd>
+        <dt>Instruments</dt><dd>Guitar, violin, darbuka</dd>
+        <dt>Experience</dt><dd>30+ years on stage</dd>
+        <dt>Releases</dt><dd>Original releases – Spotify, Apple Music, Anghami, Deezer</dd>
+        <dt>Line-ups</dt><dd>Solo · Duo · Trio</dd>
+        <dt>Availability</dt><dd>Now booking the 2027 festival season · limited dates</dd>
+        <dt>Contact</dt><dd><a href="/cdn-cgi/l/email-protection#4e2c2121252720290e2a2f3c39273d26293b273a2f3c602d2123"><span class="__cf_email__" data-cfemail="e1838e8e8a888f86a185809396889289869488958093cf828e8c">[email&#160;protected]</span></a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="bio">
+    <h2><small>Biography</small>The music</h2>
+    <p class="lead">A Mediterranean instrumental ensemble.</p>
+    <p>Darwish Guitar performs instrumental music rooted in Levantine and Mediterranean traditions – guitar, violin and darbuka – shaped by more than thirty years on stage. Warm, joyful and deeply melodic, the music speaks without words to every audience, from intimate concert halls and jazz clubs to open-air festival stages.</p>
+    <p>The guitarist began playing at the age of ten, drawn in by the music of the Mediterranean. Greek, Turkish, Lebanese, Israeli, Mediterranean and Oriental music runs through the repertoire, and after years devoted to recording, the ensemble is returning to the stage.</p>
+    <p class="lead" style="margin-top:18px">“Music is the taste of life.”</p>
+    <!-- TODO: festival & city names (Eran: "several European capitals"), notable collaborations. -->
+  </section>
+
+  <section id="lineups">
+    <h2><small>Line-ups</small>Tailored to the stage</h2>
+    <div class="grid">
+      <div class="card"><b>Solo</b><span>Guitar – intimate venues, hotels, receptions</span></div>
+      <div class="card"><b>Duo</b><span>Guitar &amp; darbuka</span></div>
+      <div class="card"><b>Trio</b><span>Guitar, violin &amp; darbuka – festival stages</span></div>
+    </div>
+    <!-- TODO full names of the musicians in each line-up. -->
+  </section>
+
+  <section id="live">
+    <h2><small>Watch</small>Live</h2>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/FzRTKINh3FI" title="Darwish Guitar – live" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="stills">
+      <a href="/videos"><img src="/clip1-poster.jpg" alt="Live clip 1" loading="lazy"><span>▶ LIVE CLIP</span></a>
+      <a href="/videos"><img src="/clip2-poster.jpg" alt="Live clip 2" loading="lazy"><span>▶ LIVE CLIP</span></a>
+      <a href="/videos"><img src="/clip3-poster.jpg" alt="Live clip 3" loading="lazy"><span>▶ LIVE CLIP</span></a>
+      <a href="/videos"><img src="/clip4-poster.jpg" alt="Live clip 4" loading="lazy"><span>▶ LIVE CLIP</span></a>
+    </div>
+    <div class="links" style="margin-top:16px">
+      <a href="https://youtu.be/3v4-teMgSpE" target="_blank" rel="noopener">▶ Tuti – official video</a>
+      <a href="/videos">▶ All live samples</a>
+      <a href="https://www.youtube.com/@DarwishGuitar" target="_blank" rel="noopener">YouTube channel</a>
+    </div>
+  </section>
+
+  <section id="listen">
+    <h2><small>Listen</small>Music</h2>
+    <div class="disc">
+      <div><b>Levantine</b><span>SINGLE · 2026</span></div>
+      <div><b>Salute</b><span>SINGLE · 2025</span></div>
+      <div><b>Pashush</b><span>SINGLE · 2025</span></div>
+      <div><b>BAB</b><span>SINGLE · 2024</span></div>
+      <div><b>Ya Habibi</b><span>SINGLE · 2024</span></div>
+      <div><b>Tuti</b><span>SINGLE · 2024 · VIDEO</span></div>
+      <div><b>Darwish</b><span>SINGLE · 2024</span></div>
+      <div><b>Zrira</b><span>RELEASE</span></div>
+    </div>
+    <!-- Titles/years verified on Apple Music 25.10.2026. Chart position (#35, April 2025) NOT verified – do not add until source found. -->
+    <div class="links" style="margin-top:16px">
+      <a href="https://open.spotify.com/artist/2fUi7XJvG6TqqH43yYyitR" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://music.apple.com/gr/artist/darwish-guitar/1749253350" target="_blank" rel="noopener">Apple Music</a>
+      <a href="https://play.anghami.com/artist/21147227" target="_blank" rel="noopener">Anghami</a>
+      <a href="https://www.deezer.com/artist/267756932" target="_blank" rel="noopener">Deezer</a>
+      <a href="https://www.instagram.com/darwishguitar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@darwish.guitar" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </section>
+
+  <section id="photos">
+    <h2><small>Press photos</small>Download</h2>
+    <div class="photos">
+      <figure><img src="/show1.webp" alt="Darwish Guitar live" loading="lazy"><figcaption>Live – <a href="/show1.jpg" download>download</a></figcaption></figure>
+    </div>
+    <!-- TODO 3–5 professional hi-res photos (own rights + photographer credit): live on stage, ensemble portrait, close-up of the guitar. -->
+  </section>
+
+  <!-- HIDDEN until real data arrives: section "Selected stages & countries" (name · city · year, only real ones; Romania known) and section "Press & quotes" (2–3 real quotes with source, never invent). -->
+
+  <section id="tech">
+    <h2><small>Technical</small>Rider &amp; stage plot</h2>
+    <p>Full technical rider with input list and illustrated stage plot.</p>
+    <div class="links"><a href="/rider.pdf" target="_blank" rel="noopener">Technical rider (PDF)</a></div>
+  </section>
+
+  <section id="booking">
+    <h2><small>Booking</small>Contact</h2>
+    <p>Now booking the 2027 season. Personal offers per line-up and date.</p>
+    <div class="links">
+      <a href="/cdn-cgi/l/email-protection#f89a97979391969fb89c998a8f918b909f8d918c998ad69b9795"><span class="__cf_email__" data-cfemail="1d7f72727674737a5d797c6f6a746e757a6874697c6f337e7270">[email&#160;protected]</span></a>
+      <a href="https://wa.me/12603467218" target="_blank" rel="noopener">WhatsApp +1 260 346 7218</a>
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2JSNvxibajGn7XSTzP6grH833BsTxIuFOk8X5eNIPNoZ4xWpaFQmLzh0O2sbGpuK61F0z4RbyG" target="_blank" rel="noopener">Book a 15-min call</a>
+    </div>
+    <p style="margin-top:22px"><a class="btn" href="/#book">Request availability</a></p>
+  </section>
+</main>
+<footer>© 2026 Darwish Guitar · <a href="/">darwishguitar.com</a></footer>
+<nav aria-label="Legal" style="text-align:center;padding:18px 16px 90px;font-size:13px;line-height:2"><a href="/legal#privacy" style="color:#bcb09b;margin:0 10px">Privacy</a><a href="#" data-cookie-settings style="color:#bcb09b;margin:0 10px">Cookie settings</a><a href="/legal#accessibility" style="color:#bcb09b;margin:0 10px">Accessibility</a><a href="/legal#terms" style="color:#bcb09b;margin:0 10px">Terms &amp; legal</a></nav>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/bgmusic.js" defer></script>
+<script src="/a11y.js" defer></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70a01230b4dd262',t:'MTc5ODM5MjExNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70a01230b4dd262',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/renovation.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merch — Darwish Guitar</title>
+<meta name="description" content="Darwish Guitar merch – coming soon: the Desert Night tapestry, tees, hoodies, mugs, caps and totes. Join the list to hear first.">
+<meta property="og:title" content="Darwish Guitar — Official Merch">
+<meta property="og:image" content="https://darwishguitar.com/merch-tapestry.jpg">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{
+    --night:#101626;      /* desert sky after sunset */
+    --dune:#2a2118;       /* shadowed sand */
+    --sand:#d8c29a;       /* lit sand */
+    --moon:#f2ead7;       /* moonlight text */
+    --brass:#c9a063;      /* the band's gold */
+    --mute:#a99f8d;
+    --wa:#25D366;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--moon);font:16px/1.6 Inter,system-ui,sans-serif;
+    background:linear-gradient(180deg,var(--night) 0%,#1a1a24 38%,var(--dune) 100%) fixed;}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;position:sticky;top:0;z-index:5;
+    background:rgba(16,22,38,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,160,99,.22)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Cinzel,Georgia,serif;letter-spacing:.14em;font-size:15px}
+  .brand img{width:42px;height:42px;border-radius:50%}
+  nav{display:flex;gap:18px;font-size:14px}
+  nav a{text-decoration:none;color:var(--sand)}
+  nav a[aria-current]{color:var(--moon);border-bottom:1px solid var(--brass)}
+  nav{align-items:center}nav a.fest{background:linear-gradient(180deg,#ecca8f,#c9a063);color:#1a1206;font-weight:700;letter-spacing:.06em;padding:7px 14px;border-radius:999px;white-space:nowrap}
+  @media (max-width:520px){header{padding:12px 10px}nav{gap:9px;font-size:12.5px}nav a.fest{padding:6px 10px;letter-spacing:.02em}.brand img{width:34px;height:34px}}
+
+  /* the one memorable moment: the tapestry, big, like walking into the room */
+  .hero{max-width:1180px;margin:0 auto;padding:40px 16px 10px;display:grid;grid-template-columns:1.35fr 1fr;gap:38px;align-items:center}
+  .hero figure{margin:0;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  .hero img{display:block;width:100%;height:auto}
+  .hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,72px);line-height:1.02;margin:0 0 14px;color:var(--moon)}
+  .hero p{color:var(--sand);max-width:36ch;margin:0 0 22px;font-size:17px}
+  .price{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:20px;color:var(--brass);margin-bottom:18px}
+
+  .order{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--wa);color:#08140c;font-weight:700;text-decoration:none;font-size:15px}
+  .order svg{width:20px;height:20px;fill:currentColor}
+  .order:hover{filter:brightness(1.06)}
+  .soonBtn{background:transparent;color:var(--sand);border:1px solid var(--brass)}
+  .soonTag{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:var(--brass);color:#1a1206;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+  .intro{max-width:1180px;margin:60px auto 18px;padding:0 16px}
+  .intro h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(30px,4vw,44px);margin:0}
+  .intro p{color:var(--mute);margin:6px 0 0;max-width:60ch}
+
+  /* product wall: varied sizes so it reads like a shop window, not a card kit */
+  .wall{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+  .item{grid-column:span 2;display:flex;flex-direction:column;min-width:0}
+  .item.big{grid-column:span 3}
+  .wall[aria-label="Guitar products"] .item{grid-column:2 / span 4}
+  .item img{width:100%;height:auto;aspect-ratio:900/935;object-fit:cover;display:block;border-radius:4px;background:#000}
+  .item h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;margin:14px 0 2px}
+  .item .d{color:var(--mute);font-size:14.5px;margin:0 0 12px;flex:1}
+  .item .order{align-self:flex-start;padding:10px 18px;font-size:14px}
+
+  .soon{max-width:1180px;margin:70px auto 0;padding:26px 16px;border-top:1px solid rgba(201,160,99,.25)}
+  .soon h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px;margin:0 0 6px}
+  .soon p{color:var(--mute);margin:0 0 16px}
+  .soon ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+  .soon li{border:1px solid rgba(216,194,154,.35);color:var(--sand);padding:8px 14px;border-radius:999px;font-size:14px}
+
+  .how{max-width:1180px;margin:50px auto 70px;padding:0 16px;color:var(--mute);font-size:14.5px}
+  .how b{color:var(--moon);font-weight:600}
+  footer{text-align:center;padding:26px 16px 40px;color:var(--mute);font-size:13px}
+  footer a{color:var(--sand)}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:24px}
+    .wall{grid-template-columns:repeat(2,1fr);gap:18px}
+    .item,.item.big,.wall[aria-label="Guitar products"] .item{grid-column:span 1}
+  }
+  @media (max-width:520px){
+    .wall{grid-template-columns:minmax(0,1fr)}
+    .bt{display:none}
+    nav{gap:12px;font-size:13px}
+  }
+</style>
+<script src="/consent.js"></script>
+</head>
+<body>
+<header>
+  <a href="/" class="brand"><img src="logo.svg" alt="" width="42" height="42"><span class="bt">DARWISH GUITAR</span></a>
+  <nav><a href="/">Home</a><a href="videos.html">Samples</a><a href="merch.html" aria-current="page">Merch</a><a class="fest" href="/#book">Book for Festivals</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <figure><img src="merch-tapestry.jpg" alt="Desert Night tapestry hanging above a sofa in a living room" width="900" height="935"></figure>
+  <div>
+    <span class="soonTag">Coming soon</span>
+    <h1>Desert Night</h1>
+    <p>The guitarist under the desert moon, printed on a large fabric wall hanging. Brings the quiet of the dunes into any room.</p>
+    <div class="price">Wall tapestry · 150 × 100 cm or 200 × 130 cm · also as a poster</div>
+    <span class="order soonBtn" aria-disabled="true">Coming soon</span>
+  </div>
+</section>
+
+<section class="intro">
+  <h2>Wear the music</h2>
+  <p>Every piece carries the Desert Night artwork: the guitarist under the moon. The first collection is in preparation.</p>
+</section>
+
+<section class="wall" aria-label="Products">
+  <article class="item big">
+    <img src="merch-tee.jpg" alt="Black T-shirt with the Desert Night artwork on the chest" loading="lazy" width="900" height="935">
+    <h3>Emblem tee</h3>
+    <p class="d">Heavy black cotton with the Desert Night artwork on the chest. Unisex S–XXL.</p>
+    <span class="order soonBtn" aria-disabled="true">Coming soon</span>
+  </article>
+  <article class="item">
+    <img src="merch-hoodie.jpg" alt="Black hoodie with the Desert Night artwork printed on the back" loading="lazy" width="900" height="935">
+    <h3>Hoodie</h3>
+    <p class="d">Warm black hoodie with a large vintage-fade back print, for the night after the show. Unisex S–XXL.</p>
+    <span class="order soonBtn" aria-disabled="true">Coming soon</span>
+  </article>
+  <article class="item">
+    <img src="merch-tank.jpg" alt="Men's black tank top with the Desert Night artwork printed on the back" loading="lazy" width="900" height="935">
+    <h3>Men's tank top</h3>
+    <p class="d">Black ribbed cotton tank with the Desert Night back print. Made for summer festivals. S–XXL.</p>
+    <span class="order soonBtn" aria-disabled="true">Coming soon</span>
+  </article>
+  <article class="item">
+    <img src="merch-mug.jpg" alt="White ceramic mug with the Desert Night artwork" loading="lazy" width="900" height="935">
+    <h3>Mug</h3>
+    <p class="d">White ceramic, 11 oz. Dishwasher safe.</p>
+    <span class="order soonBtn" aria-disabled="true">Coming soon</span>
+  </article>
+  <article class="item">
+    <img src="merch-cap.jpg" alt="Black baseball cap with a round Desert Night patch on the front" loading="lazy" width="900" height="935">
+    <h3>Baseball cap</h3>
+    <p class="d">Structured black cotton with a brass-edged patch. Adjustable, one size.</p>
+    <span class="order soonBtn" aria-disabled="true">Coming soon</span>
+  </article>
+  <article class="item big">
+    <img src="merch-tote.jpg" alt="Natural canvas tote bag with the Desert Night artwork" loading="lazy" width="900" height="935">
+    <h3>Canvas tote</h3>
+    <p class="d">Natural cotton canvas, strong handles. For records, books and the market.</p>
+    <span class="order soonBtn" aria-disabled="true">Coming soon</span>
+  </article>
+  <article class="item big">
+    <img src="merch-tote-black.jpg" alt="Black tote bag with the Desert Night artwork" loading="lazy" width="900" height="935">
+    <h3>Black tote</h3>
+    <p class="d">Black cotton with the artwork in sand tones. Goes with everything you wear to a show.</p>
+    <span class="order soonBtn" aria-disabled="true">Coming soon</span>
+  </article>
+</section>
+
+<section class="intro">
+  <h2>For guitarists</h2>
+  <p>Dress your acoustic or classical guitar in the desert night.</p>
+</section>
+
+<section class="wall" aria-label="Guitar products">
+  <article class="item big">
+    <img src="merch-guitar-kit.jpg" alt="Back of an acoustic guitar fully wrapped in the Desert Night artwork" loading="lazy" width="900" height="935">
+    <h3>Desert Guitar Skin</h3>
+    <p class="d">A full-size sticker skin cut exactly to the shape of your guitar: the guitarist under the desert stars, edge to edge. Removable, no residue.</p>
+    <span class="order soonBtn" aria-disabled="true">Coming soon</span>
+  </article>
+</section>
+
+<p class="how"><b>Not on sale yet.</b> These are design previews of our first collection. Join the Inner Circle and you will be the first to know when it opens — with full prices, shipping and return terms before you buy.</p>
+</main>
+
+<footer>© Darwish Guitar · <a href="/">darwishguitar.com</a> · Design previews – not for sale yet · Product photos: Unsplash</footer>
+
+<nav aria-label="Legal" style="text-align:center;padding:18px 16px 90px;font-size:13px;line-height:2"><a href="/legal#privacy" style="color:#bcb09b;margin:0 10px">Privacy</a><a href="#" data-cookie-settings style="color:#bcb09b;margin:0 10px">Cookie settings</a><a href="/legal#accessibility" style="color:#bcb09b;margin:0 10px">Accessibility</a><a href="/legal#terms" style="color:#bcb09b;margin:0 10px">Terms &amp; legal</a></nav>
+<script src="/bgmusic.js" defer></script>
+<script src="/a11y.js" defer></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70a014f3e30d262',t:'MTc5ODM5MjEyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70a014f3e30d262',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
